@@ -1,0 +1,744 @@
+{
+  "name": "Redline Mechanical - Missed Call Text-Back and Quote Intake (DEMO)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "redline-missed-call",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "3859a9f2-9f71-4a9f-9099-48e8774ef45d",
+      "name": "Missed Call Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build the instant text-back for each new missed call\nconst FORM_URL = 'https://QUOTE-FORM-LINK-GOES-HERE';\nconst out = [];\nfor (const item of $input.all()) {\n  // The Webhook node puts the posted JSON under body\n  const r = item.json.body && typeof item.json.body === 'object' ? item.json.body : item.json;\n  const first = String(r.caller_name || '').trim().split(' ')[0] || 'there';\n  const urgent = String(r.urgency || '').toLowerCase() === 'urgent';\n  let msg = 'Hi ' + first + ', this is Redline Mechanical & Heating. Sorry we missed your call. ';\n  if (urgent) msg += 'If you have no heat or smell gas, tell us right away. ';\n  msg += 'To get a quote fast, send us the details here: ' + FORM_URL + ' . Reply STOP to opt out.';\n  out.push({ json: { ...r, textback_message: msg, textback_status: 'SIMULATED - not sent (demo)' } });\n}\nreturn out;"
+      },
+      "id": "f03a64a6-bbf8-407b-a574-d470ae52f48d",
+      "name": "Build Text-Back",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GOOGLE-SHEET-ID-GOES-HERE"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Message Log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $json.lead_id }}",
+            "event": "missed_call_textback",
+            "channel": "sms",
+            "direction": "outbound",
+            "message": "={{ $json.textback_message }}",
+            "status": "={{ $json.textback_status }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "event",
+              "displayName": "event",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "channel",
+              "displayName": "channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "direction",
+              "displayName": "direction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "57bbd9a5-0ed9-4598-9b2e-95eb48d8d0d2",
+      "name": "Log Text-Back (Message Log)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "formTitle": "Redline Mechanical & Heating - Quote Request",
+        "formDescription": "Tell us what you need and we will get back to you fast.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "lead_id",
+              "fieldType": "text"
+            },
+            {
+              "fieldLabel": "customer_name",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "phone",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "service_type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "furnace_no_heat"
+                  },
+                  {
+                    "option": "furnace_tune_up"
+                  },
+                  {
+                    "option": "ac_install"
+                  },
+                  {
+                    "option": "water_heater"
+                  },
+                  {
+                    "option": "thermostat"
+                  },
+                  {
+                    "option": "duct_cleaning"
+                  },
+                  {
+                    "option": "other"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "urgency",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "routine"
+                  },
+                  {
+                    "option": "urgent"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "description",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ],
+          "options": {}
+        }
+      },
+      "id": "74841f1e-f434-41e0-b700-78641153544b",
+      "name": "Quote Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GOOGLE-SHEET-ID-GOES-HERE"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Price Book"
+        },
+        "options": {}
+      },
+      "id": "17c0bdff-0a7e-42ad-9c39-0354b59d8e4e",
+      "name": "Get Price Book",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        240,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Sort a quote request: match the service to the price book and flag urgent jobs\nconst priceBook = $('Get Price Book').all().map(i => i.json);\nconst out = [];\n// Input items are the Price Book rows, so read the submitted form data directly\nfor (const item of $('Quote Form').all()) {\n  const r = item.json;\n  const text = String(r.description || '').toLowerCase();\n  let service = String(r.service_type || '').trim();\n  if (!service) {\n    if (/no heat|cold air|not heating|furnace.*(out|dead|broken)|error code/.test(text)) service = 'furnace_no_heat';\n    else if (/tune|maintenance|service visit/.test(text)) service = 'furnace_tune_up';\n    else if (/air condition|\\bac\\b|cooling/.test(text)) service = 'ac_install';\n    else if (/water heater|hot water/.test(text)) service = 'water_heater';\n    else if (/thermostat/.test(text)) service = 'thermostat';\n    else if (/duct/.test(text)) service = 'duct_cleaning';\n    else service = 'other';\n  }\n  const urgentWords = /no heat|gas smell|smell gas|leak|flood|carbon monoxide|emergency/.test(text);\n  const urgent = String(r.urgency || '').toLowerCase() === 'urgent' || urgentWords;\n  const row = priceBook.find(p => p.service_type === service) || priceBook.find(p => p.service_type === 'other') || {};\n  const low = Number(row.price_low_cad || 0), high = Number(row.price_high_cad || 0);\n  const priceText = low === 0 ? 'priced after assessment' : (high > low ? '$' + low + ' to $' + high : '$' + low);\n  const first = String(r.customer_name || r.caller_name || '').trim().split(' ')[0] || 'there';\n  const summary = (row.label || service) + ': ' + (row.price_basis || '') + ', ' + priceText + '. Timing: ' + (row.typical_timing || 'to be confirmed') + '.' + (urgent ? ' FLAGGED URGENT.' : '');\n  const reply = urgent\n    ? 'Thanks ' + first + ', Redline Mechanical & Heating got your request and marked it urgent. Our on-call tech will call you shortly.'\n    : 'Thanks ' + first + ', Redline Mechanical & Heating got your request. We will follow up with your quote details within 1 business day.';\n  out.push({ json: {\n    lead_id: r.lead_id || '', customer_name: r.customer_name || r.caller_name || '', phone: r.phone || '', email: r.email || '',\n    service_type: service, urgency: urgent ? 'urgent' : 'routine', description: r.description || '',\n    draft_quote_summary: summary, est_low_cad: low, est_high_cad: high || low,\n    customer_reply: reply, office_alert: urgent ? 'URGENT: ' + first + ' (' + (r.phone || 'no phone') + ') - ' + (row.label || service) + ': ' + (r.description || '') : ''\n  }});\n}\nreturn out;"
+      },
+      "id": "9bf2a713-ca15-4338-959f-eb13db3ac3bb",
+      "name": "Sort and Draft Quote",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GOOGLE-SHEET-ID-GOES-HERE"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Quote Requests"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $json.lead_id }}",
+            "customer_name": "={{ $json.customer_name }}",
+            "phone": "={{ $json.phone }}",
+            "email": "={{ $json.email }}",
+            "service_type": "={{ $json.service_type }}",
+            "urgency": "={{ $json.urgency }}",
+            "description": "={{ $json.description }}",
+            "draft_quote_summary": "={{ $json.draft_quote_summary }}",
+            "est_low_cad": "={{ $json.est_low_cad }}",
+            "est_high_cad": "={{ $json.est_high_cad }}",
+            "status": "draft - needs office review"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_name",
+              "displayName": "customer_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "service_type",
+              "displayName": "service_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "urgency",
+              "displayName": "urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "draft_quote_summary",
+              "displayName": "draft_quote_summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "est_low_cad",
+              "displayName": "est_low_cad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "est_high_cad",
+              "displayName": "est_high_cad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "12f962bb-8cbb-4b8f-8040-670fbdaa5774",
+      "name": "Save Quote Request",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $('Sort and Draft Quote').item.json.urgency }}",
+              "rightValue": "urgent",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "261e92d6-d5f6-472a-a96e-267335322dc1",
+      "name": "Urgent?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        960,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GOOGLE-SHEET-ID-GOES-HERE"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Message Log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $('Sort and Draft Quote').item.json.lead_id }}",
+            "event": "urgent_office_alert",
+            "channel": "internal",
+            "direction": "outbound",
+            "message": "={{ $('Sort and Draft Quote').item.json.office_alert }}",
+            "status": "SIMULATED - not sent (demo)"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "event",
+              "displayName": "event",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "channel",
+              "displayName": "channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "direction",
+              "displayName": "direction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7d0a2a87-cff6-4c35-872a-8e711e8b5291",
+      "name": "Office Alert (urgent)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1200,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "GOOGLE-SHEET-ID-GOES-HERE"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Message Log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $('Sort and Draft Quote').item.json.lead_id }}",
+            "event": "quote_request_confirmation",
+            "channel": "sms",
+            "direction": "outbound",
+            "message": "={{ $('Sort and Draft Quote').item.json.customer_reply }}",
+            "status": "SIMULATED - not sent (demo)"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "event",
+              "displayName": "event",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "channel",
+              "displayName": "channel",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "direction",
+              "displayName": "direction",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "14da869a-8af4-45fb-a72e-756c4446a085",
+      "name": "Log Customer Reply",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1440,
+        260
+      ]
+    }
+  ],
+  "connections": {
+    "Missed Call Webhook": {
+      "main": [
+        [
+          {
+            "node": "Build Text-Back",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Text-Back": {
+      "main": [
+        [
+          {
+            "node": "Log Text-Back (Message Log)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quote Form": {
+      "main": [
+        [
+          {
+            "node": "Get Price Book",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Price Book": {
+      "main": [
+        [
+          {
+            "node": "Sort and Draft Quote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort and Draft Quote": {
+      "main": [
+        [
+          {
+            "node": "Save Quote Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Quote Request": {
+      "main": [
+        [
+          {
+            "node": "Urgent?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Urgent?": {
+      "main": [
+        [
+          {
+            "node": "Office Alert (urgent)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Customer Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Office Alert (urgent)": {
+      "main": [
+        [
+          {
+            "node": "Log Customer Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateNote": "Demo blueprint. Replace GOOGLE-SHEET-ID-GOES-HERE and QUOTE-FORM-LINK-GOES-HERE. Connect Google Sheets credentials after import."
+  }
+}
