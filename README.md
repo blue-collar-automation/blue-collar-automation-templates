@@ -39,6 +39,21 @@ The demo business, **Redline Mechanical & Heating**, is fictional. Every custome
 
 The workflow was imported into a real local n8n 2.50.18 and run with test webhook and form submissions. The webhook, form, both Code nodes and the urgent/routine routing ran correctly after three bugs found in that test were fixed (see BUILD-SHEET.md). The 5 Google Sheets nodes still need your own Google Sheets credential and sheet ID, and writing to a real Google Sheet was not tested. Node versions can differ between n8n releases, so do a test run after importing.
 
+## Episode 4: Same as Last Time, Need It ASAP
+
+When a customer writes "Same as last time, need it ASAP", this workflow holds the price until someone at the shop confirms which earlier job it was and whether anything changed. It also holds requests that are missing details or the shop's numbers, and builds a draft quote only from numbers the shop entered. A person checks every draft.
+
+Files in [episode-04-same-as-last-time/](episode-04-same-as-last-time/):
+
+| File | What it is |
+|---|---|
+| n8n-tallow-creek-draft-quote-demo-blueprint-v1.1.json | Importable n8n workflow (6 nodes), blueprint v1.1 |
+| test-payloads-v1.1.json | The 30 demo requests used in the test run |
+| test-results-v1.1.json | The responses from that run in local n8n 2.50.18 |
+| README.md | Setup notes, how each node works, and the test run |
+
+The demo business, **Tallow Creek Welding & Fab**, is fictional. Every customer, job, rate and price in these files is made up for demonstration. No credentials are needed. Known limit: the workflow only catches the wordings it was given, so a customer who writes "the usual" can slip past.
+
 ## License
 
 Released under the [MIT License](LICENSE).
