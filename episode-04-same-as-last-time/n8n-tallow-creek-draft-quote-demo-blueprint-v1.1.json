@@ -1,0 +1,169 @@
+{
+  "name": "n8n - Tallow Creek Fab Shop Draft Quote - DEMO blueprint - Episode 04 - v1.1",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "tallow-creek-draft-quote",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "ep04-node-1",
+      "name": "Job Request Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "ep04-tallow-creek-draft-quote"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Tallow Creek Welding & Fab (made-up demo shop): check the job request and the shop-entered numbers. v1.1: earlier-job wording holds the price until the shop confirms.\n// Nothing is priced here. Unknown values are never treated as zero.\nconst body = $input.first().json.body ?? $input.first().json;\nconst out = (o) => [{ json: o }];\nconst DEMO = \"DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.\";\nconst LIMITS = \"This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.\";\n\nif (!body || typeof body !== \"object\" || Array.isArray(body) || !body.request || typeof body.request !== \"object\") {\n  return out({ status: \"REJECTED\", http: 400, error: \"Send a JSON object with a request.\", demo_note: DEMO });\n}\nconst req = body.request;\nconst shop = (body.shop_inputs && typeof body.shop_inputs === \"object\") ? body.shop_inputs : {};\nconst txt = (v) => (v === undefined || v === null) ? \"\" : String(v).trim();\nconst num = (v) => {\n  if (v === undefined || v === null || v === \"\") return { ok: false, missing: true };\n  if (typeof v === \"number\") return Number.isFinite(v) ? { ok: true, value: v } : { ok: false, missing: false };\n  const s = String(v).trim().replace(/^\\$/, \"\").replace(/,/g, \"\").replace(/%$/, \"\");\n  if (!/^-?\\d+(\\.\\d+)?$/.test(s)) return { ok: false, missing: false, text: String(v) };\n  return { ok: true, value: Number(s) };\n};\n\nconst base = {\n  request_id: txt(req.request_id) || \"(no request id)\",\n  customer_name: txt(req.customer_name) || \"(no customer name)\",\n  job_description: txt(req.job_description),\n  demo_note: DEMO,\n  limits_note: LIMITS,\n};\n\n// 1. Customer request: is there enough to quote from?\nconst needFromCustomer = [];\nif (!txt(req.request_id)) needFromCustomer.push(\"request id\");\nif (!txt(req.customer_name)) needFromCustomer.push(\"customer name\");\nif (!txt(req.job_description)) needFromCustomer.push(\"job description\");\nconst qty = num(req.quantity);\nif (qty.missing) needFromCustomer.push(\"quantity\");\nconst mat = txt(req.material_requested);\nif (!mat || /^(unknown|not sure|unsure|\\?|tbd|whatever you recommend|you decide)$/i.test(mat)) needFromCustomer.push(\"material (type, size or thickness)\");\nif (!txt(req.dimensions)) needFromCustomer.push(\"dimensions\");\n\nconst allTextForEarlier = [txt(req.job_description), txt(req.notes)].join(\" \");\n// 1b. Earlier-job wording (\"same as last time\" and similar): hold the price until the shop confirms which earlier job and whether anything changed.\nconst earlierPatterns = [\n  /\\bsame as (the )?(last|previous)( (time|one|job|order))?\\b/i,\n  /\\bsame as before\\b/i,\n  /\\b(like|as per) the (last|previous) (one|job|order)\\b/i,\n  /\\banother (one )?(like|same as) the (last|previous)( (one|job|order))?\\b/i,\n  /\\brepeat( of)? (the )?(last|previous)( (one|job|order))?\\b/i,\n  /\\b(the )?(usual|same) order( as before| again)?\\b/i,\n  /\\bsame again\\b/i,\n];\nlet earlierMatch = \"\";\nfor (const re of earlierPatterns) { const m = allTextForEarlier.match(re); if (m) { earlierMatch = m[0]; break; } }\nconst earlierHold = [];\nlet earlierConfirmed = null;\nif (earlierMatch) {\n  const ej = (shop.earlier_job && typeof shop.earlier_job === \"object\") ? shop.earlier_job : {};\n  const which = txt(ej.which_job);\n  const changedRaw = txt(ej.changed).toLowerCase();\n  const changed = [\"yes\", \"y\", \"true\", \"changed\"].includes(changedRaw) ? \"yes\" : ([\"no\", \"n\", \"false\", \"nothing changed\", \"unchanged\", \"no change\", \"no changes\"].includes(changedRaw) ? \"no\" : \"\");\n  const details = txt(ej.change_details);\n  if (!which) earlierHold.push(\"which earlier job it was\");\n  if (!changedRaw) earlierHold.push(\"whether anything changed\");\n  else if (!changed) earlierHold.push(\"whether anything changed (answer not understood: \" + txt(ej.changed) + \")\");\n  if (changed === \"yes\" && !details) earlierHold.push(\"what changed (the shop said something changed but did not write it down)\");\n  if (!txt(ej.confirmed_by)) earlierHold.push(\"name of the person at the shop who confirmed it\");\n  earlierConfirmed = { which_job: which, changed, change_details: details, confirmed_by: txt(ej.confirmed_by) };\n}\n\nconst badValues = [];\nif (!qty.missing && (!qty.ok || qty.value <= 0 || !Number.isInteger(qty.value))) badValues.push(\"quantity is not a whole number above zero: \" + txt(req.quantity));\n\n// 2. Shop-entered numbers: material, labour, consumables, markup, tax.\nconst needFromShop = [];\nconst materials = Array.isArray(shop.materials) ? shop.materials : [];\nif (materials.length === 0) needFromShop.push(\"material lines (item, quantity, unit, unit cost)\");\nmaterials.forEach((m, i) => {\n  const label = \"material line \" + (i + 1) + (txt(m.item) ? \" (\" + txt(m.item) + \")\" : \"\");\n  if (!txt(m.item)) needFromShop.push(label + \": item name\");\n  const q = num(m.qty), c = num(m.unit_cost);\n  if (q.missing) needFromShop.push(label + \": quantity\");\n  else if (!q.ok || q.value <= 0) badValues.push(label + \": quantity is not a number above zero: \" + txt(m.qty));\n  if (c.missing) needFromShop.push(label + \": unit cost\");\n  else if (!c.ok || c.value < 0) badValues.push(label + \": unit cost is not a valid amount: \" + txt(m.unit_cost));\n});\nconst checks = [\n  [\"labour_hours\", \"labour hours\", false],\n  [\"labour_rate_per_hour\", \"labour rate per hour\", false],\n  [\"consumables_amount\", \"consumables amount\", true],\n  [\"markup_percent\", \"markup percent\", true],\n  [\"tax_percent\", \"tax percent\", true],\n];\nconst vals = {};\nfor (const [key, label, allowZero] of checks) {\n  const n = num(shop[key]);\n  if (n.missing) needFromShop.push(label);\n  else if (!n.ok || n.value < 0 || (!allowZero && n.value === 0)) badValues.push(label + \" is not a valid number: \" + txt(shop[key]));\n  else vals[key] = n.value;\n}\nif (!txt(shop.entered_by)) needFromShop.push(\"name of the person at the shop who entered the numbers\");\nconst markupWarn = [];\nif (vals.markup_percent !== undefined && vals.markup_percent > 100) markupWarn.push(\"Markup is over 100%. Check it is a markup on cost, not a margin.\");\n\n// 3. Words that point to a decision only a person can make.\nconst allText = [txt(req.job_description), txt(req.notes), txt(req.material_requested)].join(\" \");\nconst flags = [];\nconst kw = [\n  [/\\b(engineer(ed|ing)?|stamp(ed)?|structural|load[- ]bearing|load rating|guard ?rail.*height|engineered)\\b/i, \"Structural or engineered item mentioned. A qualified person decides structural adequacy. Not checked by this workflow.\"],\n  [/\\b(code|CSA|AWS|ASME|inspection|certified|CWB|WPS|weld procedure|procedure)\\b/i, \"Code, certification, inspection or weld procedure mentioned. The shop decides what applies. Not checked by this workflow.\"],\n  [/\\b(rush|asap|urgent|tomorrow)\\b/i, \"Rush wording. The shop decides schedule and any rush charge. No rush charge is added automatically.\"],\n];\nfor (const [re, msg] of kw) if (re.test(allText)) flags.push(msg);\n\nif (badValues.length) return out({ ...base, status: \"HELD_BAD_VALUE\", http: 200, reasons: badValues, next_step: \"Fix the value and send it again. Nothing was priced.\" });\nif (earlierHold.length) return out({ ...base, status: \"HELD_EARLIER_JOB_NOT_CONFIRMED\", http: 200, earlier_job_wording: earlierMatch, missing: earlierHold, customer_details_missing: needFromCustomer, price_shown: false, next_step: \"The price stays held until someone at the shop fills in which earlier job it was and whether anything changed. If something changed, the changes must be written down. Nothing was priced.\" });\nif (needFromCustomer.length) return out({ ...base, status: \"HELD_NEEDS_CUSTOMER_INFO\", http: 200, missing: needFromCustomer, questions_for_customer_draft: needFromCustomer.map(f => \"Could you tell us the \" + f + \" for this job?\"), next_step: \"The shop reviews these questions before asking the customer. Nothing was sent.\" });\nif (needFromShop.length) return out({ ...base, status: \"HELD_NEEDS_SHOP_NUMBERS\", http: 200, missing: needFromShop, next_step: \"Someone at the shop enters the missing numbers. Nothing was priced, and no missing number was treated as zero.\" });\n\nreturn out({ ...base, status: \"READY_TO_PRICE\", http: 200, quantity: qty.value, material_requested: mat, dimensions: txt(req.dimensions), notes: txt(req.notes), materials, vals, entered_by: txt(shop.entered_by), flags: flags.concat(markupWarn), earlier_job: earlierMatch ? { wording: earlierMatch, ...earlierConfirmed } : null });\n"
+      },
+      "id": "ep04-node-2",
+      "name": "Check Request and Shop Numbers",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build the draft quote. Only reached for READY_TO_PRICE. Draft only, never sent.\nconst j = $input.first().json;\nif (j.status !== \"READY_TO_PRICE\") return [{ json: j }];\nconst r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;\nconst lines = j.materials.map(m => {\n  const q = Number(String(m.qty).replace(/[$,]/g, \"\")), c = Number(String(m.unit_cost).replace(/[$,]/g, \"\"));\n  return { item: String(m.item).trim(), qty: q, unit: m.unit ? String(m.unit) : \"\", unit_cost: c, line_total: r2(q * c) };\n});\nconst material = r2(lines.reduce((s, l) => s + l.line_total, 0));\nconst labour = r2(j.vals.labour_hours * j.vals.labour_rate_per_hour);\nconst consumables = r2(j.vals.consumables_amount);\nconst cost = r2(material + labour + consumables);\nconst markup = r2(cost * j.vals.markup_percent / 100);\nconst beforeTax = r2(cost + markup);\nconst tax = r2(beforeTax * j.vals.tax_percent / 100);\nconst total = r2(beforeTax + tax);\nconst quoteNo = \"DQ-\" + j.request_id.replace(/[^A-Za-z0-9]/g, \"\");\nreturn [{ json: {\n  status: \"DRAFT_QUOTE_NEEDS_SHOP_REVIEW\", http: 200,\n  draft_quote_number: quoteNo,\n  request_id: j.request_id, customer_name: j.customer_name, job_description: j.job_description,\n  quantity: j.quantity, material_requested: j.material_requested, dimensions: j.dimensions,\n  material_lines: lines,\n  labour_line: { hours: j.vals.labour_hours, rate_per_hour: j.vals.labour_rate_per_hour, line_total: labour },\n  consumables_line: { line_total: consumables },\n  totals: { material, labour, consumables, cost_before_markup: cost, markup_percent: j.vals.markup_percent, markup, price_before_tax: beforeTax, tax_percent: j.vals.tax_percent, tax, total },\n  numbers_entered_by: j.entered_by,\n  review_flags: j.flags,\n  earlier_job_confirmation: j.earlier_job || null,\n  sent_to_customer: false,\n  next_step: \"A person at the shop checks the draft, changes anything needed, and decides whether it goes to the customer.\",\n  demo_note: j.demo_note, limits_note: j.limits_note,\n} }];\n"
+      },
+      "id": "ep04-node-3",
+      "name": "Build Draft Quote",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-rejected",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "REJECTED",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "ep04-node-4",
+      "name": "Rejected?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "ep04-node-5",
+      "name": "Return Rejected",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "ep04-node-6",
+      "name": "Return Draft or Hold",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        120
+      ]
+    }
+  ],
+  "connections": {
+    "Job Request Webhook": {
+      "main": [
+        [
+          {
+            "node": "Check Request and Shop Numbers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Request and Shop Numbers": {
+      "main": [
+        [
+          {
+            "node": "Build Draft Quote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Draft Quote": {
+      "main": [
+        [
+          {
+            "node": "Rejected?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rejected?": {
+      "main": [
+        [
+          {
+            "node": "Return Rejected",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Draft or Hold",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

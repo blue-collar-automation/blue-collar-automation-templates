@@ -1,0 +1,1041 @@
+{
+  "01 normal complete request": {
+    "http_status": 200,
+    "response": {
+      "status": "DRAFT_QUOTE_NEEDS_SHOP_REVIEW",
+      "http": 200,
+      "draft_quote_number": "DQ-R4001",
+      "request_id": "R-4001",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "material_lines": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1,
+          "line_total": 111.6
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4,
+          "line_total": 28.8
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5,
+          "line_total": 74
+        }
+      ],
+      "labour_line": {
+        "hours": 7.5,
+        "rate_per_hour": 92,
+        "line_total": 690
+      },
+      "consumables_line": {
+        "line_total": 38
+      },
+      "totals": {
+        "material": 214.4,
+        "labour": 690,
+        "consumables": 38,
+        "cost_before_markup": 942.4,
+        "markup_percent": 22,
+        "markup": 207.33,
+        "price_before_tax": 1149.73,
+        "tax_percent": 5,
+        "tax": 57.49,
+        "total": 1207.22
+      },
+      "numbers_entered_by": "Demo shop office",
+      "review_flags": [],
+      "earlier_job_confirmation": null,
+      "sent_to_customer": false,
+      "next_step": "A person at the shop checks the draft, changes anything needed, and decides whether it goes to the customer.",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer."
+    }
+  },
+  "02 normal second job, qty 2": {
+    "http_status": 200,
+    "response": {
+      "status": "DRAFT_QUOTE_NEEDS_SHOP_REVIEW",
+      "http": 200,
+      "draft_quote_number": "DQ-R4002",
+      "request_id": "R-4002",
+      "customer_name": "Robin Demo",
+      "job_description": "Repair cracked trailer ramp hinge and add gussets",
+      "quantity": 2,
+      "material_requested": "mild steel",
+      "dimensions": "hinge plates about 6 in x 4 in",
+      "material_lines": [
+        {
+          "item": "1/4 in plate offcut",
+          "qty": 2,
+          "unit": "ea",
+          "unit_cost": 14,
+          "line_total": 28
+        },
+        {
+          "item": "hinge pins",
+          "qty": 2,
+          "unit": "ea",
+          "unit_cost": 6.75,
+          "line_total": 13.5
+        }
+      ],
+      "labour_line": {
+        "hours": 3,
+        "rate_per_hour": 92,
+        "line_total": 276
+      },
+      "consumables_line": {
+        "line_total": 15
+      },
+      "totals": {
+        "material": 41.5,
+        "labour": 276,
+        "consumables": 15,
+        "cost_before_markup": 332.5,
+        "markup_percent": 22,
+        "markup": 73.15,
+        "price_before_tax": 405.65,
+        "tax_percent": 5,
+        "tax": 20.28,
+        "total": 425.93
+      },
+      "numbers_entered_by": "Demo shop office",
+      "review_flags": [],
+      "earlier_job_confirmation": null,
+      "sent_to_customer": false,
+      "next_step": "A person at the shop checks the draft, changes anything needed, and decides whether it goes to the customer.",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer."
+    }
+  },
+  "03 incomplete: bare gate request": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4003",
+      "customer_name": "Jamie Demo",
+      "job_description": "Need a quote on a steel gate",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_NEEDS_CUSTOMER_INFO",
+      "http": 200,
+      "missing": [
+        "quantity",
+        "material (type, size or thickness)",
+        "dimensions"
+      ],
+      "questions_for_customer_draft": [
+        "Could you tell us the quantity for this job?",
+        "Could you tell us the material (type, size or thickness) for this job?",
+        "Could you tell us the dimensions for this job?"
+      ],
+      "next_step": "The shop reviews these questions before asking the customer. Nothing was sent."
+    }
+  },
+  "04 incomplete: no dimensions": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4004",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_NEEDS_CUSTOMER_INFO",
+      "http": 200,
+      "missing": [
+        "dimensions"
+      ],
+      "questions_for_customer_draft": [
+        "Could you tell us the dimensions for this job?"
+      ],
+      "next_step": "The shop reviews these questions before asking the customer. Nothing was sent."
+    }
+  },
+  "05 incomplete: shop left out hours and consumables": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4001",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_NEEDS_SHOP_NUMBERS",
+      "http": 200,
+      "missing": [
+        "labour hours",
+        "consumables amount"
+      ],
+      "next_step": "Someone at the shop enters the missing numbers. Nothing was priced, and no missing number was treated as zero."
+    }
+  },
+  "06 incomplete: material line missing unit cost": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4001",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_NEEDS_SHOP_NUMBERS",
+      "http": 200,
+      "missing": [
+        "material line 2 (1/4 in x 2 in flat bar): unit cost"
+      ],
+      "next_step": "Someone at the shop enters the missing numbers. Nothing was priced, and no missing number was treated as zero."
+    }
+  },
+  "07 incomplete: no shop numbers at all": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4001",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_NEEDS_SHOP_NUMBERS",
+      "http": 200,
+      "missing": [
+        "material lines (item, quantity, unit, unit cost)",
+        "labour hours",
+        "labour rate per hour",
+        "consumables amount",
+        "markup percent",
+        "tax percent",
+        "name of the person at the shop who entered the numbers"
+      ],
+      "next_step": "Someone at the shop enters the missing numbers. Nothing was priced, and no missing number was treated as zero."
+    }
+  },
+  "08 odd: quantity as words": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4008",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_BAD_VALUE",
+      "http": 200,
+      "reasons": [
+        "quantity is not a whole number above zero: a couple"
+      ],
+      "next_step": "Fix the value and send it again. Nothing was priced."
+    }
+  },
+  "09 odd: negative labour hours": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4001",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_BAD_VALUE",
+      "http": 200,
+      "reasons": [
+        "labour hours is not a valid number: -3"
+      ],
+      "next_step": "Fix the value and send it again. Nothing was priced."
+    }
+  },
+  "10 odd: code and engineered wording": {
+    "http_status": 200,
+    "response": {
+      "status": "DRAFT_QUOTE_NEEDS_SHOP_REVIEW",
+      "http": 200,
+      "draft_quote_number": "DQ-R4010",
+      "request_id": "R-4010",
+      "customer_name": "Morgan Demo",
+      "job_description": "Guardrail for a loading dock, must meet code, engineered",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "material_lines": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1,
+          "line_total": 111.6
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4,
+          "line_total": 28.8
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5,
+          "line_total": 74
+        }
+      ],
+      "labour_line": {
+        "hours": 7.5,
+        "rate_per_hour": 92,
+        "line_total": 690
+      },
+      "consumables_line": {
+        "line_total": 38
+      },
+      "totals": {
+        "material": 214.4,
+        "labour": 690,
+        "consumables": 38,
+        "cost_before_markup": 942.4,
+        "markup_percent": 22,
+        "markup": 207.33,
+        "price_before_tax": 1149.73,
+        "tax_percent": 5,
+        "tax": 57.49,
+        "total": 1207.22
+      },
+      "numbers_entered_by": "Demo shop office",
+      "review_flags": [
+        "Structural or engineered item mentioned. A qualified person decides structural adequacy. Not checked by this workflow.",
+        "Code, certification, inspection or weld procedure mentioned. The shop decides what applies. Not checked by this workflow."
+      ],
+      "earlier_job_confirmation": null,
+      "sent_to_customer": false,
+      "next_step": "A person at the shop checks the draft, changes anything needed, and decides whether it goes to the customer.",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer."
+    }
+  },
+  "11 odd: same as last time, rush": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4011",
+      "customer_name": "Casey Demo",
+      "job_description": "Same as last time, need it ASAP",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_EARLIER_JOB_NOT_CONFIRMED",
+      "http": 200,
+      "earlier_job_wording": "Same as last time",
+      "missing": [
+        "which earlier job it was",
+        "whether anything changed",
+        "name of the person at the shop who confirmed it"
+      ],
+      "customer_details_missing": [],
+      "price_shown": false,
+      "next_step": "The price stays held until someone at the shop fills in which earlier job it was and whether anything changed. If something changed, the changes must be written down. Nothing was priced."
+    }
+  },
+  "12 odd: markup 150 percent": {
+    "http_status": 200,
+    "response": {
+      "status": "DRAFT_QUOTE_NEEDS_SHOP_REVIEW",
+      "http": 200,
+      "draft_quote_number": "DQ-R4001",
+      "request_id": "R-4001",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "material_lines": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1,
+          "line_total": 111.6
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4,
+          "line_total": 28.8
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5,
+          "line_total": 74
+        }
+      ],
+      "labour_line": {
+        "hours": 7.5,
+        "rate_per_hour": 92,
+        "line_total": 690
+      },
+      "consumables_line": {
+        "line_total": 38
+      },
+      "totals": {
+        "material": 214.4,
+        "labour": 690,
+        "consumables": 38,
+        "cost_before_markup": 942.4,
+        "markup_percent": 150,
+        "markup": 1413.6,
+        "price_before_tax": 2356,
+        "tax_percent": 5,
+        "tax": 117.8,
+        "total": 2473.8
+      },
+      "numbers_entered_by": "Demo shop office",
+      "review_flags": [
+        "Markup is over 100%. Check it is a markup on cost, not a margin."
+      ],
+      "earlier_job_confirmation": null,
+      "sent_to_customer": false,
+      "next_step": "A person at the shop checks the draft, changes anything needed, and decides whether it goes to the customer.",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer."
+    }
+  },
+  "13 odd: dollar sign and text numbers from shop": {
+    "http_status": 200,
+    "response": {
+      "status": "DRAFT_QUOTE_NEEDS_SHOP_REVIEW",
+      "http": 200,
+      "draft_quote_number": "DQ-R4001",
+      "request_id": "R-4001",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "material_lines": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1,
+          "line_total": 111.6
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4,
+          "line_total": 28.8
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5,
+          "line_total": 74
+        }
+      ],
+      "labour_line": {
+        "hours": 7.5,
+        "rate_per_hour": 92,
+        "line_total": 690
+      },
+      "consumables_line": {
+        "line_total": 38
+      },
+      "totals": {
+        "material": 214.4,
+        "labour": 690,
+        "consumables": 38,
+        "cost_before_markup": 942.4,
+        "markup_percent": 22,
+        "markup": 207.33,
+        "price_before_tax": 1149.73,
+        "tax_percent": 5,
+        "tax": 57.49,
+        "total": 1207.22
+      },
+      "numbers_entered_by": "Demo shop office",
+      "review_flags": [],
+      "earlier_job_confirmation": null,
+      "sent_to_customer": false,
+      "next_step": "A person at the shop checks the draft, changes anything needed, and decides whether it goes to the customer.",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer."
+    }
+  },
+  "14 malformed: no request object": {
+    "http_status": 400,
+    "response": {
+      "status": "REJECTED",
+      "http": 400,
+      "error": "Send a JSON object with a request.",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up."
+    }
+  },
+  "15 odd: unit cost is text": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4001",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_BAD_VALUE",
+      "http": 200,
+      "reasons": [
+        "material line 1 (2 in x 2 in x 1/8 in square tube): unit cost is not a valid amount: call supplier"
+      ],
+      "next_step": "Fix the value and send it again. Nothing was priced."
+    }
+  },
+  "16 odd: quantity zero": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4016",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_BAD_VALUE",
+      "http": 200,
+      "reasons": [
+        "quantity is not a whole number above zero: 0"
+      ],
+      "next_step": "Fix the value and send it again. Nothing was priced."
+    }
+  },
+  "17 earlier job: bare text, qty/material/size empty": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4017",
+      "customer_name": "Casey Demo",
+      "job_description": "Same as last time, need it ASAP",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_EARLIER_JOB_NOT_CONFIRMED",
+      "http": 200,
+      "earlier_job_wording": "Same as last time",
+      "missing": [
+        "which earlier job it was",
+        "whether anything changed",
+        "name of the person at the shop who confirmed it"
+      ],
+      "customer_details_missing": [
+        "quantity",
+        "material (type, size or thickness)",
+        "dimensions"
+      ],
+      "price_shown": false,
+      "next_step": "The price stays held until someone at the shop fills in which earlier job it was and whether anything changed. If something changed, the changes must be written down. Nothing was priced."
+    }
+  },
+  "18 earlier job: confirmed, nothing changed": {
+    "http_status": 200,
+    "response": {
+      "status": "DRAFT_QUOTE_NEEDS_SHOP_REVIEW",
+      "http": 200,
+      "draft_quote_number": "DQ-R4018",
+      "request_id": "R-4018",
+      "customer_name": "Casey Demo",
+      "job_description": "Same as last time, need it ASAP",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "material_lines": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1,
+          "line_total": 111.6
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4,
+          "line_total": 28.8
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5,
+          "line_total": 74
+        }
+      ],
+      "labour_line": {
+        "hours": 7.5,
+        "rate_per_hour": 92,
+        "line_total": 690
+      },
+      "consumables_line": {
+        "line_total": 38
+      },
+      "totals": {
+        "material": 214.4,
+        "labour": 690,
+        "consumables": 38,
+        "cost_before_markup": 942.4,
+        "markup_percent": 22,
+        "markup": 207.33,
+        "price_before_tax": 1149.73,
+        "tax_percent": 5,
+        "tax": 57.49,
+        "total": 1207.22
+      },
+      "numbers_entered_by": "Demo shop office",
+      "review_flags": [
+        "Rush wording. The shop decides schedule and any rush charge. No rush charge is added automatically."
+      ],
+      "earlier_job_confirmation": {
+        "wording": "Same as last time",
+        "which_job": "Workbench frame, demo job J-3901 (made up)",
+        "changed": "no",
+        "change_details": "",
+        "confirmed_by": "Demo shop office"
+      },
+      "sent_to_customer": false,
+      "next_step": "A person at the shop checks the draft, changes anything needed, and decides whether it goes to the customer.",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer."
+    }
+  },
+  "19 earlier job: confirmed, changes written": {
+    "http_status": 200,
+    "response": {
+      "status": "DRAFT_QUOTE_NEEDS_SHOP_REVIEW",
+      "http": 200,
+      "draft_quote_number": "DQ-R4019",
+      "request_id": "R-4019",
+      "customer_name": "Casey Demo",
+      "job_description": "Same as last time, need it ASAP",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "material_lines": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1,
+          "line_total": 111.6
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4,
+          "line_total": 28.8
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5,
+          "line_total": 74
+        }
+      ],
+      "labour_line": {
+        "hours": 7.5,
+        "rate_per_hour": 92,
+        "line_total": 690
+      },
+      "consumables_line": {
+        "line_total": 38
+      },
+      "totals": {
+        "material": 214.4,
+        "labour": 690,
+        "consumables": 38,
+        "cost_before_markup": 942.4,
+        "markup_percent": 22,
+        "markup": 207.33,
+        "price_before_tax": 1149.73,
+        "tax_percent": 5,
+        "tax": 57.49,
+        "total": 1207.22
+      },
+      "numbers_entered_by": "Demo shop office",
+      "review_flags": [
+        "Rush wording. The shop decides schedule and any rush charge. No rush charge is added automatically."
+      ],
+      "earlier_job_confirmation": {
+        "wording": "Same as last time",
+        "which_job": "Workbench frame, demo job J-3901 (made up)",
+        "changed": "yes",
+        "change_details": "Customer wants 6 casters instead of 4 (demo)",
+        "confirmed_by": "Demo shop office"
+      },
+      "sent_to_customer": false,
+      "next_step": "A person at the shop checks the draft, changes anything needed, and decides whether it goes to the customer.",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer."
+    }
+  },
+  "20 earlier job: changed, no details": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4020",
+      "customer_name": "Casey Demo",
+      "job_description": "Same as last time, need it ASAP",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_EARLIER_JOB_NOT_CONFIRMED",
+      "http": 200,
+      "earlier_job_wording": "Same as last time",
+      "missing": [
+        "what changed (the shop said something changed but did not write it down)"
+      ],
+      "customer_details_missing": [],
+      "price_shown": false,
+      "next_step": "The price stays held until someone at the shop fills in which earlier job it was and whether anything changed. If something changed, the changes must be written down. Nothing was priced."
+    }
+  },
+  "21 earlier job: which job blank": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4021",
+      "customer_name": "Casey Demo",
+      "job_description": "Same as last time, need it ASAP",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_EARLIER_JOB_NOT_CONFIRMED",
+      "http": 200,
+      "earlier_job_wording": "Same as last time",
+      "missing": [
+        "which earlier job it was"
+      ],
+      "customer_details_missing": [],
+      "price_shown": false,
+      "next_step": "The price stays held until someone at the shop fills in which earlier job it was and whether anything changed. If something changed, the changes must be written down. Nothing was priced."
+    }
+  },
+  "22 variant: same as before": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4022",
+      "customer_name": "Casey Demo",
+      "job_description": "Same as before please",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_EARLIER_JOB_NOT_CONFIRMED",
+      "http": 200,
+      "earlier_job_wording": "Same as before",
+      "missing": [
+        "which earlier job it was",
+        "whether anything changed",
+        "name of the person at the shop who confirmed it"
+      ],
+      "customer_details_missing": [
+        "quantity",
+        "material (type, size or thickness)",
+        "dimensions"
+      ],
+      "price_shown": false,
+      "next_step": "The price stays held until someone at the shop fills in which earlier job it was and whether anything changed. If something changed, the changes must be written down. Nothing was priced."
+    }
+  },
+  "23 variant: another one like the last one": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4023",
+      "customer_name": "Casey Demo",
+      "job_description": "Can I get another one like the last one?",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_EARLIER_JOB_NOT_CONFIRMED",
+      "http": 200,
+      "earlier_job_wording": "like the last one",
+      "missing": [
+        "which earlier job it was",
+        "whether anything changed",
+        "name of the person at the shop who confirmed it"
+      ],
+      "customer_details_missing": [
+        "quantity",
+        "material (type, size or thickness)",
+        "dimensions"
+      ],
+      "price_shown": false,
+      "next_step": "The price stays held until someone at the shop fills in which earlier job it was and whether anything changed. If something changed, the changes must be written down. Nothing was priced."
+    }
+  },
+  "24 variant: repeat of the last job": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4024",
+      "customer_name": "Casey Demo",
+      "job_description": "Repeat of the last job",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_EARLIER_JOB_NOT_CONFIRMED",
+      "http": 200,
+      "earlier_job_wording": "Repeat of the last job",
+      "missing": [
+        "which earlier job it was",
+        "whether anything changed",
+        "name of the person at the shop who confirmed it"
+      ],
+      "customer_details_missing": [
+        "quantity",
+        "material (type, size or thickness)",
+        "dimensions"
+      ],
+      "price_shown": false,
+      "next_step": "The price stays held until someone at the shop fills in which earlier job it was and whether anything changed. If something changed, the changes must be written down. Nothing was priced."
+    }
+  },
+  "25 ordinary: last month we moved": {
+    "http_status": 200,
+    "response": {
+      "status": "DRAFT_QUOTE_NEEDS_SHOP_REVIEW",
+      "http": 200,
+      "draft_quote_number": "DQ-R4025",
+      "request_id": "R-4025",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "material_lines": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1,
+          "line_total": 111.6
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4,
+          "line_total": 28.8
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5,
+          "line_total": 74
+        }
+      ],
+      "labour_line": {
+        "hours": 7.5,
+        "rate_per_hour": 92,
+        "line_total": 690
+      },
+      "consumables_line": {
+        "line_total": 38
+      },
+      "totals": {
+        "material": 214.4,
+        "labour": 690,
+        "consumables": 38,
+        "cost_before_markup": 942.4,
+        "markup_percent": 22,
+        "markup": 207.33,
+        "price_before_tax": 1149.73,
+        "tax_percent": 5,
+        "tax": 57.49,
+        "total": 1207.22
+      },
+      "numbers_entered_by": "Demo shop office",
+      "review_flags": [],
+      "earlier_job_confirmation": null,
+      "sent_to_customer": false,
+      "next_step": "A person at the shop checks the draft, changes anything needed, and decides whether it goes to the customer.",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer."
+    }
+  },
+  "26 ordinary: same day pickup": {
+    "http_status": 200,
+    "response": {
+      "status": "DRAFT_QUOTE_NEEDS_SHOP_REVIEW",
+      "http": 200,
+      "draft_quote_number": "DQ-R4026",
+      "request_id": "R-4026",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "material_lines": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1,
+          "line_total": 111.6
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4,
+          "line_total": 28.8
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5,
+          "line_total": 74
+        }
+      ],
+      "labour_line": {
+        "hours": 7.5,
+        "rate_per_hour": 92,
+        "line_total": 690
+      },
+      "consumables_line": {
+        "line_total": 38
+      },
+      "totals": {
+        "material": 214.4,
+        "labour": 690,
+        "consumables": 38,
+        "cost_before_markup": 942.4,
+        "markup_percent": 22,
+        "markup": 207.33,
+        "price_before_tax": 1149.73,
+        "tax_percent": 5,
+        "tax": 57.49,
+        "total": 1207.22
+      },
+      "numbers_entered_by": "Demo shop office",
+      "review_flags": [],
+      "earlier_job_confirmation": null,
+      "sent_to_customer": false,
+      "next_step": "A person at the shop checks the draft, changes anything needed, and decides whether it goes to the customer.",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer."
+    }
+  },
+  "27 confirmed, nothing changed, but customer details still empty": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4027",
+      "customer_name": "Casey Demo",
+      "job_description": "Same as last time, need it ASAP",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_NEEDS_CUSTOMER_INFO",
+      "http": 200,
+      "missing": [
+        "quantity",
+        "material (type, size or thickness)",
+        "dimensions"
+      ],
+      "questions_for_customer_draft": [
+        "Could you tell us the quantity for this job?",
+        "Could you tell us the material (type, size or thickness) for this job?",
+        "Could you tell us the dimensions for this job?"
+      ],
+      "next_step": "The shop reviews these questions before asking the customer. Nothing was sent."
+    }
+  },
+  "28 confirmed by nobody named": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4028",
+      "customer_name": "Casey Demo",
+      "job_description": "Same as last time",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_EARLIER_JOB_NOT_CONFIRMED",
+      "http": 200,
+      "earlier_job_wording": "Same as last time",
+      "missing": [
+        "name of the person at the shop who confirmed it"
+      ],
+      "customer_details_missing": [],
+      "price_shown": false,
+      "next_step": "The price stays held until someone at the shop fills in which earlier job it was and whether anything changed. If something changed, the changes must be written down. Nothing was priced."
+    }
+  },
+  "29 variant: like the previous job, in notes": {
+    "http_status": 200,
+    "response": {
+      "request_id": "R-4029",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer.",
+      "status": "HELD_EARLIER_JOB_NOT_CONFIRMED",
+      "http": 200,
+      "earlier_job_wording": "Like the previous job",
+      "missing": [
+        "which earlier job it was",
+        "whether anything changed",
+        "name of the person at the shop who confirmed it"
+      ],
+      "customer_details_missing": [],
+      "price_shown": false,
+      "next_step": "The price stays held until someone at the shop fills in which earlier job it was and whether anything changed. If something changed, the changes must be written down. Nothing was priced."
+    }
+  },
+  "30 ordinary: last week we talked about a gate": {
+    "http_status": 200,
+    "response": {
+      "status": "DRAFT_QUOTE_NEEDS_SHOP_REVIEW",
+      "http": 200,
+      "draft_quote_number": "DQ-R4030",
+      "request_id": "R-4030",
+      "customer_name": "Robin Demo",
+      "job_description": "Repair cracked trailer ramp hinge and add gussets",
+      "quantity": 2,
+      "material_requested": "mild steel",
+      "dimensions": "hinge plates about 6 in x 4 in",
+      "material_lines": [
+        {
+          "item": "1/4 in plate offcut",
+          "qty": 2,
+          "unit": "ea",
+          "unit_cost": 14,
+          "line_total": 28
+        },
+        {
+          "item": "hinge pins",
+          "qty": 2,
+          "unit": "ea",
+          "unit_cost": 6.75,
+          "line_total": 13.5
+        }
+      ],
+      "labour_line": {
+        "hours": 3,
+        "rate_per_hour": 92,
+        "line_total": 276
+      },
+      "consumables_line": {
+        "line_total": 15
+      },
+      "totals": {
+        "material": 41.5,
+        "labour": 276,
+        "consumables": 15,
+        "cost_before_markup": 332.5,
+        "markup_percent": 22,
+        "markup": 73.15,
+        "price_before_tax": 405.65,
+        "tax_percent": 5,
+        "tax": 20.28,
+        "total": 425.93
+      },
+      "numbers_entered_by": "Demo shop office",
+      "review_flags": [],
+      "earlier_job_confirmation": null,
+      "sent_to_customer": false,
+      "next_step": "A person at the shop checks the draft, changes anything needed, and decides whether it goes to the customer.",
+      "demo_note": "DEMO ONLY: Tallow Creek Welding & Fab and every customer, price and number are made up.",
+      "limits_note": "This draft does not decide weld procedures, structural adequacy or code compliance. A person at the shop reviews it before anything goes to a customer."
+    }
+  }
+}

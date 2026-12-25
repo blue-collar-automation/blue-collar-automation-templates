@@ -1,0 +1,971 @@
+{
+  "01 normal complete request": {
+    "request": {
+      "request_id": "R-4001",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": ""
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 22,
+      "tax_percent": 5
+    }
+  },
+  "02 normal second job, qty 2": {
+    "request": {
+      "request_id": "R-4002",
+      "customer_name": "Robin Demo",
+      "job_description": "Repair cracked trailer ramp hinge and add gussets",
+      "quantity": 2,
+      "material_requested": "mild steel",
+      "dimensions": "hinge plates about 6 in x 4 in",
+      "notes": ""
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "1/4 in plate offcut",
+          "qty": 2,
+          "unit": "ea",
+          "unit_cost": 14
+        },
+        {
+          "item": "hinge pins",
+          "qty": 2,
+          "unit": "ea",
+          "unit_cost": 6.75
+        }
+      ],
+      "labour_hours": 3,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 15,
+      "markup_percent": 22,
+      "tax_percent": 5
+    }
+  },
+  "03 incomplete: bare gate request": {
+    "request": {
+      "request_id": "R-4003",
+      "customer_name": "Jamie Demo",
+      "job_description": "Need a quote on a steel gate",
+      "material_requested": "",
+      "notes": ""
+    }
+  },
+  "04 incomplete: no dimensions": {
+    "request": {
+      "request_id": "R-4004",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "notes": ""
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 22,
+      "tax_percent": 5
+    }
+  },
+  "05 incomplete: shop left out hours and consumables": {
+    "request": {
+      "request_id": "R-4001",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": ""
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_rate_per_hour": 92,
+      "markup_percent": 22,
+      "tax_percent": 5
+    }
+  },
+  "06 incomplete: material line missing unit cost": {
+    "request": {
+      "request_id": "R-4001",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": ""
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft"
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 22,
+      "tax_percent": 5
+    }
+  },
+  "07 incomplete: no shop numbers at all": {
+    "request": {
+      "request_id": "R-4001",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": ""
+    }
+  },
+  "08 odd: quantity as words": {
+    "request": {
+      "request_id": "R-4008",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": "a couple",
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": ""
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 22,
+      "tax_percent": 5
+    }
+  },
+  "09 odd: negative labour hours": {
+    "request": {
+      "request_id": "R-4001",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": ""
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": -3,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 22,
+      "tax_percent": 5
+    }
+  },
+  "10 odd: code and engineered wording": {
+    "request": {
+      "request_id": "R-4010",
+      "customer_name": "Morgan Demo",
+      "job_description": "Guardrail for a loading dock, must meet code, engineered",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": "Needs to be stamped"
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 22,
+      "tax_percent": 5
+    }
+  },
+  "11 odd: same as last time, rush": {
+    "request": {
+      "request_id": "R-4011",
+      "customer_name": "Casey Demo",
+      "job_description": "Same as last time, need it ASAP",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": ""
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 22,
+      "tax_percent": 5
+    }
+  },
+  "12 odd: markup 150 percent": {
+    "request": {
+      "request_id": "R-4001",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": ""
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 150,
+      "tax_percent": 5
+    }
+  },
+  "13 odd: dollar sign and text numbers from shop": {
+    "request": {
+      "request_id": "R-4001",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": ""
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": "$92.00",
+      "consumables_amount": "38",
+      "markup_percent": 22,
+      "tax_percent": 5
+    }
+  },
+  "14 malformed: no request object": {
+    "hello": "world"
+  },
+  "15 odd: unit cost is text": {
+    "request": {
+      "request_id": "R-4001",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": ""
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": "call supplier"
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 22,
+      "tax_percent": 5
+    }
+  },
+  "16 odd: quantity zero": {
+    "request": {
+      "request_id": "R-4016",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": 0,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": ""
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 22,
+      "tax_percent": 5
+    }
+  },
+  "17 earlier job: bare text, qty/material/size empty": {
+    "request": {
+      "request_id": "R-4017",
+      "customer_name": "Casey Demo",
+      "job_description": "Same as last time, need it ASAP",
+      "material_requested": "",
+      "notes": ""
+    }
+  },
+  "18 earlier job: confirmed, nothing changed": {
+    "request": {
+      "request_id": "R-4018",
+      "customer_name": "Casey Demo",
+      "job_description": "Same as last time, need it ASAP",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": ""
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 22,
+      "tax_percent": 5,
+      "earlier_job": {
+        "which_job": "Workbench frame, demo job J-3901 (made up)",
+        "changed": "no",
+        "confirmed_by": "Demo shop office"
+      }
+    }
+  },
+  "19 earlier job: confirmed, changes written": {
+    "request": {
+      "request_id": "R-4019",
+      "customer_name": "Casey Demo",
+      "job_description": "Same as last time, need it ASAP",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": ""
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 22,
+      "tax_percent": 5,
+      "earlier_job": {
+        "which_job": "Workbench frame, demo job J-3901 (made up)",
+        "changed": "yes",
+        "confirmed_by": "Demo shop office",
+        "change_details": "Customer wants 6 casters instead of 4 (demo)"
+      }
+    }
+  },
+  "20 earlier job: changed, no details": {
+    "request": {
+      "request_id": "R-4020",
+      "customer_name": "Casey Demo",
+      "job_description": "Same as last time, need it ASAP",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": ""
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 22,
+      "tax_percent": 5,
+      "earlier_job": {
+        "which_job": "Workbench frame, demo job J-3901 (made up)",
+        "changed": "yes",
+        "confirmed_by": "Demo shop office",
+        "change_details": ""
+      }
+    }
+  },
+  "21 earlier job: which job blank": {
+    "request": {
+      "request_id": "R-4021",
+      "customer_name": "Casey Demo",
+      "job_description": "Same as last time, need it ASAP",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": ""
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 22,
+      "tax_percent": 5,
+      "earlier_job": {
+        "which_job": "",
+        "changed": "no",
+        "confirmed_by": "Demo shop office"
+      }
+    }
+  },
+  "22 variant: same as before": {
+    "request": {
+      "request_id": "R-4022",
+      "customer_name": "Casey Demo",
+      "job_description": "Same as before please",
+      "material_requested": "",
+      "notes": ""
+    }
+  },
+  "23 variant: another one like the last one": {
+    "request": {
+      "request_id": "R-4023",
+      "customer_name": "Casey Demo",
+      "job_description": "Can I get another one like the last one?",
+      "material_requested": "",
+      "notes": ""
+    }
+  },
+  "24 variant: repeat of the last job": {
+    "request": {
+      "request_id": "R-4024",
+      "customer_name": "Casey Demo",
+      "job_description": "Repeat of the last job",
+      "material_requested": "",
+      "notes": ""
+    }
+  },
+  "25 ordinary: last month we moved": {
+    "request": {
+      "request_id": "R-4025",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": "Last month we moved, the bench goes in the new shop."
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 22,
+      "tax_percent": 5
+    }
+  },
+  "26 ordinary: same day pickup": {
+    "request": {
+      "request_id": "R-4026",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": "Same day pickup if possible."
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 22,
+      "tax_percent": 5
+    }
+  },
+  "27 confirmed, nothing changed, but customer details still empty": {
+    "request": {
+      "request_id": "R-4027",
+      "customer_name": "Casey Demo",
+      "job_description": "Same as last time, need it ASAP",
+      "material_requested": "",
+      "notes": ""
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 22,
+      "tax_percent": 5,
+      "earlier_job": {
+        "which_job": "Workbench frame, demo job J-3901 (made up)",
+        "changed": "no",
+        "confirmed_by": "Demo shop office"
+      }
+    }
+  },
+  "28 confirmed by nobody named": {
+    "request": {
+      "request_id": "R-4028",
+      "customer_name": "Casey Demo",
+      "job_description": "Same as last time",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": ""
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 22,
+      "tax_percent": 5,
+      "earlier_job": {
+        "which_job": "Workbench frame, demo job J-3901 (made up)",
+        "changed": "no"
+      }
+    }
+  },
+  "29 variant: like the previous job, in notes": {
+    "request": {
+      "request_id": "R-4029",
+      "customer_name": "Casey Demo",
+      "job_description": "Steel workbench frame with lower shelf, on casters",
+      "quantity": 1,
+      "material_requested": "mild steel",
+      "dimensions": "72 in long x 30 in deep x 36 in high",
+      "notes": "Like the previous job."
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "2 in x 2 in x 1/8 in square tube",
+          "qty": 36,
+          "unit": "ft",
+          "unit_cost": 3.1
+        },
+        {
+          "item": "1/4 in x 2 in flat bar",
+          "qty": 12,
+          "unit": "ft",
+          "unit_cost": 2.4
+        },
+        {
+          "item": "4 in swivel casters",
+          "qty": 4,
+          "unit": "ea",
+          "unit_cost": 18.5
+        }
+      ],
+      "labour_hours": 7.5,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 38,
+      "markup_percent": 22,
+      "tax_percent": 5
+    }
+  },
+  "30 ordinary: last week we talked about a gate": {
+    "request": {
+      "request_id": "R-4030",
+      "customer_name": "Robin Demo",
+      "job_description": "Repair cracked trailer ramp hinge and add gussets",
+      "quantity": 2,
+      "material_requested": "mild steel",
+      "dimensions": "hinge plates about 6 in x 4 in",
+      "notes": "Last week we talked about a gate too."
+    },
+    "shop_inputs": {
+      "entered_by": "Demo shop office",
+      "materials": [
+        {
+          "item": "1/4 in plate offcut",
+          "qty": 2,
+          "unit": "ea",
+          "unit_cost": 14
+        },
+        {
+          "item": "hinge pins",
+          "qty": 2,
+          "unit": "ea",
+          "unit_cost": 6.75
+        }
+      ],
+      "labour_hours": 3,
+      "labour_rate_per_hour": 92,
+      "consumables_amount": 15,
+      "markup_percent": 22,
+      "tax_percent": 5
+    }
+  }
+}
